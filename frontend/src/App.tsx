@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
 import EmailDetailPage from './pages/EmailDetailPage'
 import ComposePage from './pages/ComposePage'
+import OutreachPage from './pages/OutreachPage'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Toaster position="top-right" />
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/demo" element={<OutreachPage />} />
           <Route
             path="/dashboard/:tab"
             element={
@@ -39,7 +41,7 @@ export default function App() {
             }
           />
           <Route path="/dashboard" element={<Navigate to="/dashboard/scheduled" replace />} />
-          <Route path="*" element={<Navigate to="/dashboard/scheduled" replace />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>
